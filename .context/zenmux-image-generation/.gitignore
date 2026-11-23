@@ -1,0 +1,4 @@
+# ZenMux image-generation runtime files
+*
+!.gitignore
+!config.json

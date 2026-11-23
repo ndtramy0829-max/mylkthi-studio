@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book Your Setup — mylkthi studio</title>
+  <meta name="description" content="Request a proposal, “be mine” or birthday setup with mylkthi studio. Pick your package and add-ons and see your estimate instantly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=24" />
+</head>
+<body class="book-page">
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a href="index.html" class="logo" aria-label="mylkthi studio home">
+        <span class="logo-word">mylkthi</span>
+        <span class="logo-sub">studio</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul id="nav-links">
+        <li><a href="index.html#services">Setups</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="index.html#gallery">Gallery</a></li>
+        <li><a href="policies.html">Policies</a></li>
+        <li><a href="book.html" class="btn btn-small" aria-current="page">Book a date</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero book-hero">
+      <p class="eyebrow center-eyebrow">Book your setup</p>
+      <h1>Let's plan your <em>moment.</em></h1>
+      <p class="lede">Pick your setup and add-ons below and you'll see an estimate as you go. We'll confirm availability and your final quote by email, usually within 24 hours.</p>
+      <p class="note-pill">Prefer to chat? DM us on <a href="https://www.instagram.com/mylkthi.studio/" target="_blank" rel="noopener">Instagram</a> or <a href="https://www.tiktok.com/@mylkthi.studio" target="_blank" rel="noopener">TikTok</a></p>
+    </section>
+
+    <form class="book" id="book-form" novalidate>
+      <div class="book-main">
+
+        <!-- 1. OCCASION -->
+        <fieldset class="book-step" id="step-occasion">
+          <legend><span class="step-no">01</span>What are we setting up?</legend>
+          <p class="step-group-label">In a hotel room or Airbnb</p>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="occasion" value="Hotel proposal" data-hotel required /><span><b>Proposal</b><small>“Will you marry me?”</small></span></label>
+            <label class="choice"><input type="radio" name="occasion" value="Hotel “be mine” setup" data-hotel /><span><b>“Be Mine” Ask</b><small>Girlfriend / boyfriend ask</small></span></label>
+            <label class="choice"><input type="radio" name="occasion" value="Hotel birthday setup" data-hotel /><span><b>Birthday</b><small>Birthday surprise</small></span></label>
+          </div>
+          <p class="step-group-label">Outdoors <span>· custom quote</span></p>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="occasion" value="Outdoor marriage proposal" /><span><b>Proposal</b><small>Beach, park, rooftop…</small></span></label>
+            <label class="choice"><input type="radio" name="occasion" value="Outdoor “be mine” setup" /><span><b>“Be Mine” Ask</b><small>Picnic or sunset setup</small></span></label>
+            <label class="choice"><input type="radio" name="occasion" value="Outdoor birthday / celebration" /><span><b>Celebration</b><small>Birthday or anniversary</small></span></label>
+          </div>
+          <label class="choice choice-wide"><input type="radio" name="occasion" value="Something else" /><span><b>Something Else</b><small>Tell us about it in the notes</small></span></label>
+          <p class="field-error" data-error-for="occasion">Please choose what we're setting up.</p>
+        </fieldset>
+
+        <!-- 2. PACKAGE (hotel only) -->
+        <fieldset class="book-step" id="step-package" hidden>
+          <legend><span class="step-no">02</span>Choose your package</legend>
+          <div class="choice-grid pkg-choices">
+            <label class="choice pkg-choice"><input type="radio" name="package" value="silver" /><span><b>Silver</b><em>$250</em><small>Banner, 30 balloons, petal path, 10 candles · 1 color</small></span></label>
+            <label class="choice pkg-choice"><input type="radio" name="package" value="gold" /><span><i class="choice-flag">Most popular</i><b>Gold</b><em>$350</em><small>Silver + petal bed design, 20 candles, pillow wrapping, heart balloons · 2 colors</small></span></label>
+            <label class="choice pkg-choice"><input type="radio" name="package" value="diamond" /><span><b>Diamond</b><em>$550</em><small>Gold + luxury roses, fairy lights, printed photos, wine · 2 colors</small></span></label>
+            <label class="choice pkg-choice"><input type="radio" name="package" value="unsure" checked /><span><b>Not Sure Yet</b><em>—</em><small>We'll help you choose</small></span></label>
+          </div>
+          <p class="step-hint"><a href="packages.html" target="_blank" rel="noopener">Compare every package detail</a></p>
+        </fieldset>
+
+        <p class="book-callout" id="outdoor-note" hidden>Outdoor setups are designed for each location, so there's no fixed package. Choose any add-ons you'd like and tell us your vision; we'll send a custom quote.</p>
+
+        <!-- 3. ADD-ONS -->
+        <fieldset class="book-step" id="step-addons">
+          <legend><span class="step-no" data-step-no>03</span>Add-ons <span class="legend-note">optional</span></legend>
+          <div class="addon-list">
+            <label class="addon-choice"><input type="checkbox" name="addons" value="photos" /><span class="addon-name">6 Hanging Printed Photos</span><span class="addon-price">$15</span></label>
+            <label class="addon-choice"><input type="checkbox" name="addons" value="fairy" /><span class="addon-name">Fairy Light Curtain</span><span class="addon-price">$20</span></label>
+            <label class="addon-choice"><input type="checkbox" name="addons" value="helium" /><span class="addon-name">6 Helium Heart or Star Balloons</span><span class="addon-price">$30</span></label>
+            <label class="addon-choice"><input type="checkbox" name="addons" value="roses" /><span class="addon-name">2-Dozen Rose Bouquet</span><span class="addon-price">$50</span></label>
+            <label class="addon-choice addon-choice-loved"><input type="checkbox" name="addons" value="luxroses" /><span class="addon-name">2-Dozen Rose Bouquet with Luxury Wrapping <em class="loved-tag"><i aria-hidden="true">★</i> Most loved</em></span><span class="addon-price">$80</span></label>
+            <label class="addon-choice"><input type="checkbox" name="addons" value="curated" /><span class="addon-name">Curated Bouquet <small>Up to 5 flower choices</small></span><span class="addon-price">$100</span></label>
+            <label class="addon-choice"><input type="checkbox" name="addons" value="arch" /><span class="addon-name">Rose Heart Arch <small>Available in white or red</small></span><span class="addon-price">$200</span></label>
+            <div class="addon-sub" id="arch-color" hidden>
+              <span>Arch color</span>
+              <label><input type="radio" name="arch_color" value="White" checked /> White</label>
+              <label><input type="radio" name="arch_color" value="Red" /> Red</label>
+            </div>
+            <label class="addon-choice"><input type="checkbox" name="addons" value="cleanup" /><span class="addon-name">Clean-Up After Your Setup <small>Mostly for outdoor setups or the rose arch</small></span><span class="addon-price addon-price-quote">Quoted</span></label>
+          </div>
+        </fieldset>
+
+        <!-- 4. DETAILS -->
+        <fieldset class="book-step" id="step-details">
+          <legend><span class="step-no" data-step-no>04</span>The details</legend>
+          <div class="field-row">
+            <label class="field">Date<input type="date" name="date" required /><small class="field-hint" id="date-hint"></small></label>
+            <label class="field">Time you'll arrive <span class="opt">optional</span><input type="time" name="time" /></label>
+          </div>
+          <label class="field">Hotel, Airbnb or location<input type="text" name="location" placeholder="e.g. Hotel name, city" required /></label>
+          <div class="field-row">
+            <label class="field">Colors <span class="opt">optional</span><input type="text" name="colors" placeholder="e.g. red & white" /><small class="field-hint" id="color-hint">Silver: 1 color (red, pink, white, silver or gold). Gold & Diamond: any 2 colors.</small></label>
+            <label class="field">Banner wording <span class="opt">optional</span><input type="text" name="banner" placeholder="e.g. Will you marry me?" /></label>
+          </div>
+          <label class="field">Anything else we should know? <span class="opt">optional</span><textarea name="notes" rows="4" placeholder="Your vision, your person's favorite things, budget, parking…"></textarea></label>
+        </fieldset>
+
+        <!-- 5. CONTACT -->
+        <fieldset class="book-step" id="step-contact">
+          <legend><span class="step-no" data-step-no>05</span>How do we reach you?</legend>
+          <div class="field-row">
+            <label class="field">Your name<input type="text" name="name" autocomplete="name" required /></label>
+            <label class="field">Email<input type="email" name="email" autocomplete="email" required /><small class="field-hint">We'll send your quote here.</small></label>
+          </div>
+          <div class="field-row">
+            <label class="field">Phone <span class="opt">optional</span><input type="tel" name="phone" autocomplete="tel" /></label>
+            <label class="field">Instagram or TikTok <span class="opt">optional</span><input type="text" name="social" placeholder="@yourhandle" /></label>
+          </div>
+          <label class="agree"><input type="checkbox" name="policies" value="Agreed" required /> <span>I've read the <a href="policies.html" target="_blank" rel="noopener">booking policies</a>, including the 50% non-refundable deposit that secures my date.</span></label>
+          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        </fieldset>
+      </div>
+
+      <!-- SUMMARY -->
+      <aside class="book-summary" aria-live="polite">
+        <div class="summary-card">
+          <p class="eyebrow">Your estimate</p>
+          <ul class="summary-lines" id="summary-lines"></ul>
+          <div class="summary-total"><span>Estimated total</span><b id="summary-total">—</b></div>
+          <p class="summary-deposit" id="summary-deposit"></p>
+          <p class="summary-fine">Final price is confirmed by email. Parking or valet fees, if any, are added to your total.</p>
+          <button type="submit" class="btn summary-submit">Send booking request</button>
+          <p class="book-status" id="form-status" role="status"></p>
+        </div>
+      </aside>
+
+      <!-- phone: sticky total bar -->
+      <div class="book-bar" aria-hidden="true">
+        <div><span>Estimate</span><b id="bar-total">—</b></div>
+        <button type="submit" class="btn btn-small" tabindex="-1">Send request</button>
+      </div>
+    </form>
+
+    <section class="book-done" id="book-done" hidden>
+      <p class="eyebrow center-eyebrow">Request received</p>
+      <h2>Thank you, <em id="done-name">love</em>.</h2>
+      <p class="lede">We've got your booking request and will email you within 24 hours to confirm availability and your final quote. Keep an eye on your inbox (and your spam folder, just in case).</p>
+      <p class="note-pill">Questions in the meantime? DM us on <a href="https://www.instagram.com/mylkthi.studio/" target="_blank" rel="noopener">Instagram</a> or <a href="https://www.tiktok.com/@mylkthi.studio" target="_blank" rel="noopener">TikTok</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="index.html" class="logo">
+      <span class="logo-word">mylkthi</span>
+      <span class="logo-sub">studio</span>
+    </a>
+    <p class="footer-tag">Proposal &amp; celebration setups</p>
+    <ul>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="policies.html">Policies</a></li>
+      <li><a href="https://www.instagram.com/mylkthi.studio/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.tiktok.com/@mylkthi.studio" target="_blank" rel="noopener">TikTok</a></li>
+    </ul>
+    <p class="copy">© <span id="year">2026</span> mylkthi studio</p>
+  </footer>
+
+  <script src="script.js?v=9"></script>
+  <script src="book.js?v=2"></script>
+</body>
+</html>
