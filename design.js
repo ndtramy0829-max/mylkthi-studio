@@ -33,19 +33,28 @@ const PACKAGES = { silver: 'Silver', gold: 'Gold', diamond: 'Diamond' };
 // so picking a balloon color swaps the room photo and the letter banner sits on top.
 // To add a color: save images/design/rooms/<key>.jpg and add it here.
 const BALLOON_COLORS = {
-  pink:   { name: 'Pink',   room: 'images/design/rooms/pink.jpg',   hi: '#ffd9e0', base: '#ee93a6', dark: '#b45a70' },
-  beige:  { name: 'Beige',  room: 'images/design/rooms/beige.jpg',  hi: '#fffbf2', base: '#efe5d2', dark: '#c2b08e' },
-  gold:   { name: 'Gold',   room: 'images/design/rooms/gold.jpg',   hi: '#fff1b0', base: '#d6a92c', dark: '#8a6312' },
-  silver: { name: 'Silver', room: 'images/design/rooms/silver.jpg', hi: '#ffffff', base: '#c4c7cb', dark: '#7c8187' },
-  black:  { name: 'Black',  room: 'images/design/rooms/black.jpg',  hi: '#6e7176', base: '#202226', dark: '#050506' },
+  white:       { name: 'White',        room: 'images/design/rooms/white.jpg',       hi: '#ffffff', base: '#f1eeec', dark: '#c8c0bb' },
+  beige:       { name: 'Beige',        room: 'images/design/rooms/beige.jpg',       hi: '#fffbf2', base: '#efe5d2', dark: '#c2b08e' },
+  pinkpetal:   { name: 'Pink Petal',   room: 'images/design/rooms/pinkpetal.jpg',   hi: '#ffe3ef', base: '#f4adcb', dark: '#c97b9d' },
+  pink:        { name: 'Pink',         room: 'images/design/rooms/pink.jpg',        hi: '#ffd9e0', base: '#ee93a6', dark: '#b45a70' },
+  red:         { name: 'Red',          room: 'images/design/rooms/red.jpg',         hi: '#ff7a6e', base: '#d4100c', dark: '#7d0303' },
+  burgundy:    { name: 'Burgundy',     room: 'images/design/rooms/burgundy.jpg',    hi: '#a8434f', base: '#6b0715', dark: '#33010a' },
+  lightpurple: { name: 'Light Purple', room: 'images/design/rooms/lightpurple.jpg', hi: '#ebe6ff', base: '#b5abe6', dark: '#8378bf' },
+  darkpurple:  { name: 'Dark Purple',  room: 'images/design/rooms/darkpurple.jpg',  hi: '#9a52d6', base: '#4d0a80', dark: '#25003f' },
+  babyblue:    { name: 'Baby Blue',    room: 'images/design/rooms/babyblue.jpg',    hi: '#e3f1fc', base: '#abd1ec', dark: '#7aa9cc' },
+  oceanblue:   { name: 'Ocean Blue',   room: 'images/design/rooms/oceanblue.jpg',   hi: '#5c80ff', base: '#0a33cf', dark: '#001475' },
+  navy:        { name: 'Navy',         room: 'images/design/rooms/navy.jpg',        hi: '#40548f', base: '#13235c', dark: '#040b2a' },
+  silver:      { name: 'Silver',       room: 'images/design/rooms/silver.jpg',      hi: '#ffffff', base: '#c4c7cb', dark: '#7c8187' },
+  gold:        { name: 'Gold',         room: 'images/design/rooms/gold.jpg',        hi: '#fff1b0', base: '#d6a92c', dark: '#8a6312' },
+  black:       { name: 'Black',        room: 'images/design/rooms/black.jpg',       hi: '#6e7176', base: '#202226', dark: '#050506' },
 };
 // Silver package balloon colors (from red, pink, white, silver, gold)
-const SILVER_BALLOONS = ['pink', 'silver', 'gold'];
+const SILVER_BALLOONS = ['white', 'pinkpetal', 'pink', 'red', 'silver', 'gold'];
 
 const form = document.getElementById('design-form');
 const bannerLayer = document.getElementById('layer-banner');
 
-const state = { occasion: null, pkg: 'gold', banner: 'rosegold', balloons: ['pink'] };
+const state = { occasion: null, pkg: 'gold', banner: 'rosegold', balloons: ['pink'], request: '' };
 
 // ---- swatches --------------------------------------------------------------
 function swatchBg(c, list = COLORS) {
@@ -150,7 +159,7 @@ function render() {
     ? 'Silver includes 1 color, chosen from red, pink, white, silver or gold.'
     : 'Your package includes any 2 colors.';
   document.getElementById('balloon-hint').textContent = state.pkg === 'silver'
-    ? 'Silver balloons come in pink, silver or gold.'
+    ? 'Silver balloons come in white, pink, red, silver or gold.'
     : 'Choose your ceiling balloon color.';
 
   drawRoom();
@@ -163,10 +172,17 @@ function render() {
 
   // carry the choices into the booking page
   const q = new URLSearchParams({ package: state.pkg });
-  q.set('colors', `Banner: ${COLORS[state.banner].name}; Ceiling balloons: ${names.join(' & ')}`);
+  q.set('colors', `Banner: ${COLORS[state.banner].name}; Ceiling balloons: ${names.join(' & ')}` +
+    (state.request ? `; Requested balloon color: ${state.request}` : ''));
   if (occ) { q.set('banner', occ.words); q.set('occasion', occ.occasion); }
   document.getElementById('book-this').href = 'book.html?' + q.toString();
 }
+
+// "Request another color" from the full balloon color chart
+document.getElementById('color-request').addEventListener('input', e => {
+  state.request = e.target.value.trim().slice(0, 60);
+  render();
+});
 
 form.addEventListener('change', e => {
   if (e.target.name === 'occasion') state.occasion = e.target.value;

@@ -834,3 +834,19 @@ h3 { font-size: 1.65rem; line-height: 1.2; font-weight: 500; }
 
 /* balloon colors that don't have a photo yet */
 .swatch.is-soon span::after { content: "Soon"; display: block; font-size: .56rem; letter-spacing: .14em; text-transform: uppercase; color: var(--cerulean); opacity: 1; }
+
+/* Design tool: request any color from the full balloon chart */
+.color-request { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+.color-request > p { font-size: .9rem; color: var(--ink); margin-bottom: 12px; }
+.color-request b { font-weight: 500; color: var(--burgundy); }
+.color-chart { margin-bottom: 16px; }
+.color-chart summary {
+  display: inline-block; cursor: pointer; list-style: none;
+  font-size: .76rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 500;
+  color: var(--burgundy); border-bottom: 1px solid currentColor; padding-bottom: 3px;
+}
+.color-chart summary::-webkit-details-marker { display: none; }
+.color-chart summary::after { content: " +"; }
+.color-chart[open] summary::after { content: " –"; }
+.color-chart img { display: block; width: 100%; height: auto; margin-top: 14px; border: 1px solid var(--line); }
+.color-request .field { margin-bottom: 0; }
