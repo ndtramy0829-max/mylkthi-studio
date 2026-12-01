@@ -2,3 +2,5 @@
 .env*
 .claude
 .DS_Store
+.context/banner-src
+.context/balloon-src

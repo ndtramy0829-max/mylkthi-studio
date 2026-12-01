@@ -254,6 +254,19 @@ if (PACKAGES[pkgParam]) {
 if (params.get('type') === 'outdoor') {
   form.querySelector('input[name="occasion"][value="Outdoor marriage proposal"]').checked = true;
 }
+// Coming from design.html: carry over the occasion, colors and banner wording
+const OCCASION_FROM_DESIGN = {
+  'be-mine': 'Hotel “be mine” setup',
+  'proposal': 'Hotel proposal',
+  'birthday': 'Hotel birthday setup',
+};
+const occFromDesign = OCCASION_FROM_DESIGN[params.get('occasion')];
+if (occFromDesign) {
+  const radio = [...form.querySelectorAll('input[name="occasion"]')].find(r => r.value === occFromDesign);
+  if (radio) radio.checked = true;
+}
+if (params.get('colors')) form.elements.colors.value = params.get('colors').slice(0, 200);
+if (params.get('banner')) form.elements.banner.value = params.get('banner').slice(0, 80);
 // no past dates
 const t = new Date();
 form.elements.date.min = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
