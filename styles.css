@@ -878,3 +878,7 @@ h3 { font-size: 1.65rem; line-height: 1.2; font-weight: 500; }
 .style-tabs { grid-template-columns: repeat(2, 1fr); margin-bottom: 16px; }
 .style-tabs[hidden] { display: none; }
 .swatch[hidden] { display: none; }
+
+/* Design tool: one vs two ceiling balloon colors */
+.count-tabs { grid-template-columns: repeat(2, 1fr); margin-bottom: 14px; }
+.count-tabs[hidden] { display: none; }

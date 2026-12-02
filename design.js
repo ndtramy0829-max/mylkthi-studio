@@ -9,6 +9,7 @@ const COLORS = {
   gold:     { name: 'Gold',      hi: '#fff3bf', base: '#d8a72b', dark: '#8a6110' },
   rosegold: { name: 'Rose Gold', hi: '#fff1ea', base: '#e4b09f', dark: '#a26d5a' },
   pink:     { name: 'Pink',      hi: '#ffd6f4', base: '#d76ac5', dark: '#8f3380' },
+  blush:    { name: 'Blush',     hi: '#f6d6d8', base: '#d9a0a3', dark: '#9c6266' },
   red:      { name: 'Red',       hi: '#ff9d8e', base: '#d4251e', dark: '#860e0b' },
   purple:   { name: 'Purple',    hi: '#dccbff', base: '#7d54d4', dark: '#432789' },
   blue:     { name: 'Blue',      hi: '#a7d4ff', base: '#1d6fd6', dark: '#0a3d85' },
@@ -16,7 +17,9 @@ const COLORS = {
   black:    { name: 'Black',     hi: '#7a7e84', base: '#25272b', dark: '#050506' },
 };
 const ORDER = Object.keys(COLORS);
-const SILVER_ALLOWED = ['red', 'pink', 'white', 'silver', 'gold'];
+// colors the girlfriend banners come in (every color except Blush)
+const FULL_SET = ORDER.filter(c => c !== 'blush');
+const SILVER_ALLOWED = ['red', 'pink', 'blush', 'white', 'silver', 'gold'];
 
 // Banner photos per occasion (one image per color, same framing).
 const BANNERS = {
@@ -27,7 +30,35 @@ const BANNERS = {
                      dir: 'images/design/banner/girlfriend-en', box: [212, 418, 600, 298] },
   'girlfriend-es': { label: '¿Quieres Ser Mi Novia?', words: 'QUIERES SER MI NOVIA', occasion: 'be-mine',
                      dir: 'images/design/banner/girlfriend-es', box: [311, 420, 402, 296] },
+  // Two letter styles, each only in the colors we stock. Each photo has its own shape, so
+  // every one gets its own box: centered, bottom on the same line as the other banners
+  // (y = 716), sized so the letters match the other phrases.
+  'marry-en': { label: 'Will You Marry Me?', words: 'WILL YOU MARRY ME', occasion: 'proposal',
+    styles: {
+      block:  { name: 'Block', dir: 'images/design/banner/marry-en-block', colors: {
+                  gold:     { size: [864, 687],  h: 330 },   // with diamond ring balloons
+                  red:      { size: [1500, 726], h: 215 },
+                  rosegold: { size: [940, 567],  h: 215 },
+                  pink:     { size: [946, 565],  h: 215 },
+                  blush:    { size: [943, 494],  h: 210 },
+                  white:    { size: [939, 492],  h: 210 },
+                  purple:   { size: [941, 493],  h: 210 } } },
+      script: { name: 'Script', dir: 'images/design/banner/marry-en-script', colors: {
+                  rosegold: { size: [948, 635],  h: 250 },
+                  gold:     { size: [945, 634],  h: 250 },
+                  silver:   { size: [943, 634],  h: 250 } } },
+    } },
 };
+// What the current occasion/style/color draws: { src, box, colors (available banner colors) }
+function bannerArt(occasion = state.occasion, style = state.style, color = state.banner) {
+  const def = BANNERS[occasion];
+  if (!def) return null;
+  if (!def.styles) return { src: `${def.dir}/${color}.webp`, box: def.box, colors: FULL_SET };
+  const st = def.styles[style] || Object.values(def.styles)[0];
+  const f = st.colors[color] || Object.values(st.colors)[0];
+  const w = Math.round(f.h * f.size[0] / f.size[1]);
+  return { src: `${st.dir}/${color}.webp`, box: [512 - w / 2, 716 - f.h, w, f.h], colors: Object.keys(st.colors) };
+}
 const PACKAGES = { silver: 'Silver', gold: 'Gold', diamond: 'Diamond' };
 // Ceiling balloons: each color is its own photo of the same room (same framing),
 // so picking a balloon color swaps the room photo and the letter banner sits on top.
@@ -131,7 +162,16 @@ const SILVER_BALLOONS = ['white', 'pinkpetal', 'pink', 'red', 'silver', 'gold'];
 const form = document.getElementById('design-form');
 const bannerLayer = document.getElementById('layer-banner');
 
-const state = { occasion: null, pkg: 'gold', banner: 'rosegold', balloons: ['pink'], request: '' };
+const state = { occasion: null, style: 'block', pkg: 'gold', banner: 'rosegold', balloons: ['pink'], balloonCount: 1, request: '' };
+
+// Two-color ceilings: one photo per pair, named <a>-<b>.jpg in BALLOON_COLORS order.
+const BALLOON_KEYS = Object.keys(BALLOON_COLORS);
+function comboRoom(a, b) {
+  const [x, y] = [a, b].sort((p, q) => BALLOON_KEYS.indexOf(p) - BALLOON_KEYS.indexOf(q));
+  return `images/design/rooms/combos/${x}-${y}.jpg`;
+}
+// Gold & Diamond may mix two ceiling colors; Silver is one color.
+const maxBalloons = () => (state.pkg === 'silver' ? 1 : state.balloonCount);
 
 // ---- swatches --------------------------------------------------------------
 function swatchBg(c, list = COLORS) {
@@ -160,7 +200,8 @@ buildSwatches(document.getElementById('balloon-swatches'), 'balloons');
 // removed once it has faded in, so quick repeated taps can't stack them out of order.
 let roomSrc = null, roomToken = 0;
 function drawRoom() {
-  const src = BALLOON_COLORS[state.balloons[0]].room;
+  const [a, b] = state.balloons;
+  const src = b ? comboRoom(a, b) : BALLOON_COLORS[a].room;
   if (src === roomSrc) return;
   const first = roomSrc === null;
   roomSrc = src;
@@ -187,21 +228,22 @@ function drawRoom() {
 }
 
 function drawBanner() {
-  const def = BANNERS[state.occasion];
+  const def = BANNERS[state.occasion], art = bannerArt();
   if (!def) { bannerLayer.classList.remove('show'); bannerLayer.textContent = ''; return; }
   let img = bannerLayer.querySelector('image');
-  const changed = img && img.dataset.occasion !== state.occasion;
+  const key = `${state.occasion}/${def.styles ? state.style : ''}`;
+  const changed = img && img.dataset.occasion !== key;
   if (!img) {
     img = document.createElementNS(SVGNS, 'image');
     img.setAttribute('filter', 'url(#f-banner-shadow)');
     bannerLayer.appendChild(img);
   }
   // sits on the wall between the crown molding and the headboard
-  const [x, y, w, h] = def.box;
+  const [x, y, w, h] = art.box;
   img.setAttribute('x', x); img.setAttribute('y', y);
   img.setAttribute('width', w); img.setAttribute('height', h);
-  img.setAttribute('href', `${def.dir}/${state.banner}.webp`);
-  img.dataset.occasion = state.occasion;
+  img.setAttribute('href', art.src);
+  img.dataset.occasion = key;
   if (changed) bannerLayer.classList.remove('show');   // replay the drop-in for a new phrase
   requestAnimationFrame(() => requestAnimationFrame(() => bannerLayer.classList.add('show')));
 }
@@ -211,18 +253,24 @@ function allowed(c) { return state.pkg !== 'silver' || SILVER_ALLOWED.includes(c
 function balloonAllowed(c) { return state.pkg !== 'silver' || SILVER_BALLOONS.includes(c); }
 
 function enforceRules() {
-  if (!allowed(state.banner)) state.banner = 'silver';
-  // one balloon color (one room photo), allowed by the package
-  state.balloons = state.balloons.filter(c => BALLOON_COLORS[c] && balloonAllowed(c)).slice(-1);
+  // banner color must exist for this phrase/style and be allowed by the package
+  const art = bannerArt();
+  const ok = c => allowed(c) && (!art || art.colors.includes(c));
+  if (!ok(state.banner)) state.banner = ok('silver') ? 'silver' : (art ? art.colors : ORDER).find(ok);
+  // one or two balloon colors (one room photo each way), allowed by the package
+  state.balloons = state.balloons.filter(c => BALLOON_COLORS[c] && balloonAllowed(c)).slice(-maxBalloons());
   if (!state.balloons.length) state.balloons = [Object.keys(BALLOON_COLORS).find(balloonAllowed)];
 }
 
 function render() {
   enforceRules();
+  const bannerColors = bannerArt()?.colors || FULL_SET;
+  document.getElementById('style-tabs').hidden = !BANNERS[state.occasion]?.styles;
   document.querySelectorAll('.swatch').forEach(b => {
     const c = b.dataset.color, isBalloon = b.dataset.group === 'balloons';
     const name = (isBalloon ? BALLOON_COLORS : COLORS)[c].name;
     const ok = isBalloon ? balloonAllowed(c) : allowed(c);
+    if (!isBalloon) b.hidden = !bannerColors.includes(c);
     const on = isBalloon ? state.balloons.includes(c) : state.banner === c;
     b.disabled = !ok;
     b.classList.toggle('is-locked', !ok);
@@ -235,23 +283,28 @@ function render() {
   document.getElementById('pkg-hint').textContent = state.pkg === 'silver'
     ? 'Silver includes 1 color, chosen from red, pink, white, silver or gold.'
     : 'Your package includes any 2 colors.';
+  document.getElementById('balloon-count').hidden = state.pkg === 'silver';
   document.getElementById('balloon-hint').textContent = state.pkg === 'silver'
     ? 'Silver balloons come in white, pink, red, silver or gold.'
-    : 'Choose your ceiling balloon color.';
+    : maxBalloons() === 1
+      ? 'Choose your ceiling balloon color.'
+      : state.balloons.length < 2
+        ? 'Choose 2 colors to mix. Tap a second color.'
+        : 'Your 2 colors are mixed across the ceiling. Tap a color to swap it.';
 
   drawRoom();
   drawBanner();
 
   const occ = BANNERS[state.occasion];
   document.getElementById('preview-caption').textContent = occ
-    ? `${PACKAGES[state.pkg]} package · ${COLORS[state.banner].name} banner · ${names.join(' & ')} balloons`
+    ? `${PACKAGES[state.pkg]} package · ${COLORS[state.banner].name}${occ.styles ? ' ' + occ.styles[state.style].name.toLowerCase() : ''} banner · ${names.join(' & ')} balloons`
     : 'Choose an occasion to see your banner';
 
   // carry the choices into the booking page
   const q = new URLSearchParams({ package: state.pkg });
   q.set('colors', `Banner: ${COLORS[state.banner].name}; Ceiling balloons: ${names.join(' & ')}` +
     (state.request ? `; Requested balloon color: ${state.request}` : ''));
-  if (occ) { q.set('banner', occ.words); q.set('occasion', occ.occasion); }
+  if (occ) { q.set('banner', occ.words + (occ.styles ? ` (${occ.styles[state.style].name} letters)` : '')); q.set('occasion', occ.occasion); }
   document.getElementById('book-this').href = 'book.html?' + q.toString();
 }
 
@@ -284,6 +337,8 @@ requestInput.addEventListener('input', e => {
 form.addEventListener('change', e => {
   if (e.target.name === 'occasion') state.occasion = e.target.value;
   if (e.target.name === 'package') state.pkg = e.target.value;
+  if (e.target.name === 'bannerStyle') state.style = e.target.value;
+  if (e.target.name === 'balloonCount') state.balloonCount = +e.target.value;
   render();
 });
 form.addEventListener('click', e => {
@@ -292,15 +347,22 @@ form.addEventListener('click', e => {
   const c = b.dataset.color;
   if (b.dataset.group === 'banner') {
     state.banner = c;
-  } else {
+  } else if (maxBalloons() === 1) {
     state.balloons = [c];
+  } else if (state.balloons.includes(c)) {
+    // tapping a chosen color removes it (keep at least one)
+    if (state.balloons.length > 1) state.balloons = state.balloons.filter(x => x !== c);
+  } else {
+    state.balloons = [...state.balloons, c].slice(-2);   // newest two win
   }
   render();
 });
 
 // preload every banner color for instant switching
-for (const def of Object.values(BANNERS)) {
-  for (const c of ORDER) { const i = new Image(); i.src = `${def.dir}/${c}.webp`; }
+for (const [occ, def] of Object.entries(BANNERS)) {
+  for (const style of def.styles ? Object.keys(def.styles) : [null]) {
+    for (const c of bannerArt(occ, style, ORDER[0]).colors) { const i = new Image(); i.src = bannerArt(occ, style, c).src; }
+  }
 }
 for (const b of Object.values(BALLOON_COLORS)) { const i = new Image(); i.src = b.room; }
 render();

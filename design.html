@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=30" />
+  <link rel="stylesheet" href="styles.css?v=31" />
 </head>
 <body>
   <header class="nav" id="top">
@@ -96,6 +96,10 @@
 
         <fieldset class="design-step">
           <legend><span class="step-no">04</span>Ceiling balloons <span class="picked" id="balloon-picked"></span></legend>
+          <div class="pkg-tabs count-tabs" id="balloon-count" hidden>
+            <label class="pkg-tab"><input type="radio" name="balloonCount" value="1" checked /><span><b>One color</b><small>All one color</small></span></label>
+            <label class="pkg-tab"><input type="radio" name="balloonCount" value="2" /><span><b>Two colors</b><small>Mixed together</small></span></label>
+          </div>
           <p class="design-hint" id="balloon-hint"></p>
           <div class="swatches" id="balloon-swatches" data-group="balloons"></div>
           <div class="color-request">
@@ -135,6 +139,6 @@
   </footer>
 
   <script src="script.js?v=9"></script>
-  <script src="design.js?v=14"></script>
+  <script src="design.js?v=15"></script>
 </body>
 </html>
