@@ -763,7 +763,8 @@ h3 { font-size: 1.65rem; line-height: 1.2; font-weight: 500; }
   float: left; width: 100%; padding: 0; margin-bottom: 16px;
   font-family: var(--serif); font-size: 1.45rem; color: var(--burgundy-deep); line-height: 1.2;
 }
-.design-step legend + * { clear: both; }
+/* everything under a step heading starts below it, even when the first item is hidden */
+.design-step > :not(legend) { clear: both; }
 .design-step .picked { font-family: var(--sans); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--cerulean); margin-left: 8px; }
 .design-hint { clear: both; font-size: .85rem; color: var(--muted); margin: -4px 0 14px; }
 #pkg-hint { margin: 12px 0 0; }
