@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=28" />
+  <link rel="stylesheet" href="styles.css?v=29" />
 </head>
 <body>
   <header class="nav" id="top">
@@ -70,7 +70,7 @@
           <div class="occasion-grid">
             <label class="chip"><input type="radio" name="occasion" value="girlfriend-en" /><span>Will You Be My Girlfriend?</span></label>
             <label class="chip"><input type="radio" name="occasion" value="girlfriend-es" /><span>¿Quieres Ser Mi Novia?<small>Spanish</small></span></label>
-            <label class="chip is-soon"><input type="radio" name="occasion" value="marry-en" disabled /><span>Will You Marry Me?<small>Coming soon</small></span></label>
+            <label class="chip"><input type="radio" name="occasion" value="marry-en" /><span>Will You Marry Me?</span></label>
             <label class="chip is-soon"><input type="radio" name="occasion" value="birthday-en" disabled /><span>Happy Birthday<small>Coming soon</small></span></label>
           </div>
         </fieldset>
@@ -87,6 +87,10 @@
 
         <fieldset class="design-step">
           <legend><span class="step-no">03</span>Banner color <span class="picked" id="banner-picked"></span></legend>
+          <div class="pkg-tabs style-tabs" id="style-tabs" hidden>
+            <label class="pkg-tab"><input type="radio" name="bannerStyle" value="block" checked /><span><b>Block</b><small>WILL YOU MARRY ME</small></span></label>
+            <label class="pkg-tab"><input type="radio" name="bannerStyle" value="script" /><span><b>Script</b><small>will you marry me</small></span></label>
+          </div>
           <div class="swatches" id="banner-swatches" data-group="banner"></div>
         </fieldset>
 
@@ -97,11 +101,12 @@
           <div class="color-request">
             <p>Don't see your color? We carry <b>72+ balloon colors</b>, and you're welcome to request any of them.</p>
             <details class="color-chart">
-              <summary>See all balloon colors</summary>
-              <img src="images/design/balloon-color-chart.jpg" alt="Chart of more than 72 available balloon colors, each with its name and code, such as Blue-g67 and Pink-p144" width="1200" height="1200" loading="lazy" />
+              <summary>See all 72 balloon colors</summary>
+              <p class="chart-hint">Tap a color to request it.</p>
+              <ol class="chart-list" id="chart-list"></ol>
             </details>
             <label class="field">Request a color <span class="opt">optional</span>
-              <input type="text" id="color-request" maxlength="60" placeholder="e.g. Blue-g67 or Green-p103" autocomplete="off" />
+              <input type="text" id="color-request" maxlength="60" placeholder="Tap a color above, or type e.g. Blue-g67" autocomplete="off" />
               <small class="field-hint">We'll confirm availability with your quote. Silver package requests: shades of red, pink, white, silver or gold.</small>
             </label>
           </div>
@@ -130,6 +135,6 @@
   </footer>
 
   <script src="script.js?v=9"></script>
-  <script src="design.js?v=13"></script>
+  <script src="design.js?v=14"></script>
 </body>
 </html>

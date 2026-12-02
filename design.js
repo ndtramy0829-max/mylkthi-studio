@@ -48,6 +48,83 @@ const BALLOON_COLORS = {
   gold:        { name: 'Gold',         room: 'images/design/rooms/gold.jpg',        hi: '#fff1b0', base: '#d6a92c', dark: '#8a6312' },
   black:       { name: 'Black',        room: 'images/design/rooms/black.jpg',       hi: '#6e7176', base: '#202226', dark: '#050506' },
 };
+// Full balloon color list customers can request (numbered 1-72).
+// Colors were sampled from the supplier's color chart; metallic ones get a sheen.
+const CHART_COLORS = [
+  [1, 'Silver-s35', '#b9b8bb', true],
+  [2, 'Gold-s31', '#d5af19', true],
+  [3, 'Gold-s30', '#c8ac8d', true],
+  [4, 'Rose gold-s19', '#cb9a7f', true],
+  [5, 'Red-s41', '#b66469', true],
+  [6, 'Brown-s172', '#90646d', true],
+  [7, 'Pink-s142', '#b6628c', true],
+  [8, 'Pink-s143', '#b36f9f', true],
+  [9, 'Purple-s116', '#ac9fcc', true],
+  [10, 'Purple-s119', '#9277b8', true],
+  [11, 'Green-s98', '#b5ca76', true],
+  [12, 'Blue-s68', '#79aac9', true],
+  [13, 'Blue-s73', '#498dc4', true],
+  [14, 'Blue-s75', '#4e6697', true],
+  [15, 'Blue-a77', '#2c98e1'],
+  [16, 'Blue-a76', '#a4cbde'],
+  [17, 'Purple-a120', '#c2b8de'],
+  [18, 'Pink-a140', '#f197d1'],
+  [19, 'Pink-a141', '#e45aa0'],
+  [20, 'Black-g10', '#1b1c20'],
+  [21, 'Clear-a15', '#e9e8ed'],
+  [22, 'White-a22', '#ededed'],
+  [23, 'White-g20', '#ececec'],
+  [24, 'White-g23', '#dfe1d3'],
+  [25, 'White-p21', '#dbceb6'],
+  [26, 'Red-d43', '#ea737d'],
+  [27, 'Red-g40', '#eb0919'],
+  [28, 'Red-g42', '#9c2b32'],
+  [29, 'Yellow-d56', '#e5ddad'],
+  [30, 'Yellow-g55', '#f2e236'],
+  [31, 'Yellow-p57', '#b9dc50'],
+  [32, 'Yellow-p58', '#e1bb3a'],
+  [33, 'Blue-d69', '#aecde2'],
+  [34, 'Blue-g65', '#3daceb'],
+  [35, 'Blue-g66', '#023ece'],
+  [36, 'Blue-g67', '#1a2d60'],
+  [37, 'Blue-g72', '#1471d2'],
+  [38, 'Blue-m71', '#98adc0'],
+  [39, 'Blue-p70', '#a4bcc0'],
+  [40, 'Blue-p74', '#3e8382'],
+  [41, 'Teal-g90', '#02d9d5'],
+  [42, 'Green-g100', '#82d338'],
+  [43, 'Green-g95', '#07ad29'],
+  [44, 'Green-g97', '#04662b'],
+  [45, 'Green-p101', '#a4cbb5'],
+  [46, 'Green-p102', '#c8d2b0'],
+  [47, 'Green-p103', '#85935c'],
+  [48, 'Green-p104', '#5d9b6d'],
+  [49, 'Green-p96', '#16705c'],
+  [50, 'Purple-d118', '#d2b9dc'],
+  [51, 'Purple-g115', '#7e47b7'],
+  [52, 'Purple-g117', '#591d9c'],
+  [53, 'Purple-p121', '#a05281'],
+  [54, 'Pink-d136', '#efbbcf'],
+  [55, 'Pink-g135', '#fd95c0'],
+  [56, 'Pink-g139', '#da0c72'],
+  [57, 'Pink-j138', '#dabdc1'],
+  [58, 'Pink-p137', '#eb8379'],
+  [59, 'Pink-p144', '#d8a4bb'],
+  [60, 'Orange-d156', '#f2bda4'],
+  [61, 'Orange-g155', '#eb632d'],
+  [62, 'Orange-p157', '#d27533'],
+  [63, 'Brown-g167', '#cabfb4'],
+  [64, 'Brown-g169', '#985348'],
+  [65, 'Brown-g170', '#c08452'],
+  [66, 'Brown-p165', '#d1ba7d'],
+  [67, 'Brown-p166', '#c18454'],
+  [68, 'Brown-p168', '#785b33'],
+  [69, 'Brown-p171', '#5e4332'],
+  [70, 'Nude-g180', '#f2bd8d'],
+  [71, 'Gray-d186', '#aeb6df'],
+  [72, 'Gray-g185', '#aeaeae']
+];
+
 // Silver package balloon colors (from red, pink, white, silver, gold)
 const SILVER_BALLOONS = ['white', 'pinkpetal', 'pink', 'red', 'silver', 'gold'];
 
@@ -178,9 +255,29 @@ function render() {
   document.getElementById('book-this').href = 'book.html?' + q.toString();
 }
 
-// "Request another color" from the full balloon color chart
-document.getElementById('color-request').addEventListener('input', e => {
+// "Request another color": numbered list of every available balloon color
+const requestInput = document.getElementById('color-request');
+const chartList = document.getElementById('chart-list');
+for (const [n, name, hex, metal] of CHART_COLORS) {
+  const li = document.createElement('li');
+  li.innerHTML = `<button type="button" class="chart-color${metal ? ' is-metal' : ''}${name.startsWith('Clear') ? ' is-clear' : ''}" data-name="${name}" style="--c:${hex}" aria-pressed="false">` +
+    `<i aria-hidden="true"></i><span><b>${n}</b> ${name}</span></button>`;
+  chartList.appendChild(li);
+}
+function syncChart() {
+  chartList.querySelectorAll('.chart-color').forEach(b => b.setAttribute('aria-pressed', b.dataset.name === state.request));
+}
+chartList.addEventListener('click', e => {
+  const b = e.target.closest('.chart-color');
+  if (!b) return;
+  state.request = state.request === b.dataset.name ? '' : b.dataset.name;   // tap again to clear
+  requestInput.value = state.request;
+  syncChart();
+  render();
+});
+requestInput.addEventListener('input', e => {
   state.request = e.target.value.trim().slice(0, 60);
+  syncChart();
   render();
 });
 
